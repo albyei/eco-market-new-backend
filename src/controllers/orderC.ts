@@ -38,7 +38,7 @@ export const getAllOrders = async (request: Request, response: Response) => {
 export const createOrder = async (request: Request, response: Response) => {
   try {
     /** get requested data (data has been sent from request) */
-    const { customer, table_number, payment_method, status, orderlists } =
+    const { customer, payment_method, status, orderlists } =
       request.body;
     const user = request.body.user;
     const uuid = uuidv4();
@@ -72,7 +72,8 @@ export const createOrder = async (request: Request, response: Response) => {
         total_price,
         payment_method,
         status,
-        idUser: user.idUser,
+        idUser: user.id,
+        idProduct: orderlists[0].productId,
       },
     });
 
@@ -84,7 +85,7 @@ export const createOrder = async (request: Request, response: Response) => {
         data: {
           uuid,
           idOrder: newOrder.id,
-          idProduct: Number(productId),
+          idProduct: Number(productId.id),
           quantity: Number(quantity),
           note,
         },
